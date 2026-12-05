@@ -23,6 +23,10 @@
 !/CMakeLists.txt
 !/LICENSE
 
+#--scripts
+!/scripts/
+!/scripts/*
+
 #--github
 !/.github/
 !/.github/*
