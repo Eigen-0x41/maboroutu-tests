@@ -62,6 +62,7 @@ jobs:
                  version: "Visual Studio 17 2022"
             build_type: ${{ fromJSON(inputs.build_type == 'Both' && '["Debug", "Release"]' || format('["{0}"]', inputs.build_type)) }}
       runs-on: ${{ matrix.env.os }}
+      timeout-minutes: 5 # エラー処理のテストが終わらないため。これはMSVCの例外処理によるもの。
       steps:
          - uses: actions/checkout@v4
            with:
