@@ -14,6 +14,7 @@
 #include <gtest/gtest.h>
 
 import maboroutu.slot_list;
+import maboroutu.inode;
 
 namespace {
 
@@ -29,7 +30,7 @@ using list_4 = inplace_slot_list<int, 4>;
 struct make_deque {
    template <class T> using type = std::deque<T>;
 };
-using deque_list = basic_slot_list<int, make_deque>;
+using deque_list = basic_slot_list<int, make_deque, maboroutu::make_inode<int>>;
 
 template <class L> auto npos_of() -> typename L::default_eindex {
    return static_cast<typename L::default_eindex>(L::npos);
